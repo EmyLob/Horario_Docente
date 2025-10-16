@@ -1,0 +1,31 @@
+{% extends "layout/base.html" %}
+{% block titulo %}Programas - edit{% endblock %}
+{% block contenido %}
+{%include "components/header.html"%}
+<h1 class="text-center my-4" style="font-style: italic; color: #029e55; transition: text-shadow 0.3s ease;"
+    onmouseover="this.style.textShadow='0 0 10px rgba(2,158,85,0.5), 0 0 20px rgba(2,158,85,0.3)'"
+    onmouseout="this.style.textShadow='none'">
+    Editar programa
+</h1>
+<div class="mx-5">
+    <form action="{{url_for('programa.actualizar', id=programa.id_programa)}}" method="post">
+        <div class="mb-3">
+            <label for="nombre_programa" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Nombre del Programa:</label>
+            <input required id="nombre_programa" name="nombre_programa" type="text" class="form-control" value="{{programa.nombre_programa}}" placeholder="Nombre del programa">
+        </div>
+        <div class="mb-3">
+            <label for="modalidad" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Modalidad:</label>
+            <select id="modalidad" name="modalidad" class="form-select" required>
+                <option value="">Seleccione modalidad...</option>
+                <option value="Presencial" {% if programa.modalidad == 'Presencial' %}selected{% endif %}>Presencial</option>
+                <option value="Virtual" {% if programa.modalidad == 'Virtual' %}selected{% endif %}>Virtual</option>
+                <option value="Híbrida" {% if programa.modalidad == 'Híbrida' %}selected{% endif %}>Híbrida</option>
+            </select>
+        </div>
+        <div class="text-center">
+            <a href="{{url_for('programa.index')}}" class="btn btn-secondary fw-bold" style="font-family: 'Times New Roman', serif;">Cerrar</a>
+            <button type="submit" class="btn btn-success fw-bold" style="font-family: 'Times New Roman', serif;">Guardar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

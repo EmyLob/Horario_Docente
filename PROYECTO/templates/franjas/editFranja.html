@@ -1,0 +1,22 @@
+{% extends "layout/base.html" %}
+{% block titulo %}Franjas - edit{% endblock %}
+{% block contenido %}
+{%include "components/header.html"%}
+<h1 class="text-center my-4" style="font-style: italic; color: #029e55; transition: text-shadow 0.3s ease;"
+     onmouseover="this.style.textShadow='0 0 10px rgba(2,158,85,0.5), 0 0 20px rgba(2,158,85,0.3)'"
+     onmouseout="this.style.textShadow='none'">
+    Editar franja
+</h1>
+<div class="mx-5">
+    <form action="{{url_for('franja.actualizar', id=franja.id_franja)}}" method="post">
+        <div class="mb-3">
+            <label for="hora" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Hora:</label>
+            <input required id="hora" name="hora" type="text" class="form-control" value="{{franja.hora}}" placeholder="hora">
+        </div>
+        <div class="text-center">
+            <a href="{{url_for('franja.index')}}" class="btn btn-secondary fw-bold" style="font-family: 'Times New Roman', serif;">Cerrar</a>
+            <button type="submit" class="btn btn-success fw-bold" style="font-family: 'Times New Roman', serif;">Guardar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

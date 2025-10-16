@@ -1,0 +1,58 @@
+<nav class="d-flex justify-content-center bg-transparent py-4">
+    <ul class="nav nav-pills nav-fill gap-2 p-1 small bg-success rounded-5 shadow-sm" 
+        style="--bs-nav-link-color: white; 
+               --bs-nav-pills-link-active-color: #47bf87; 
+               --bs-nav-pills-link-active-bg: white;
+               --bs-nav-link-hover-color: #ffb007;
+                font-family: 'Arial', sans-serif;
+                font-weight: bold;" 
+        id="pillNav2" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active rounded-5" href="{{url_for('horarios_profesores.index')}}">Horarios profesores</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('profesor.index')}}">Profesores</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('curso.index')}}">Cursos</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('pensum.index')}}">Pénsums</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('horario.index')}}">Horarios</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('franja.index')}}">Franjas</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('restriccion.index')}}">Restricciones</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('programa.index')}}">Programas</a>
+        </li>
+               <li class="nav-item">
+            <a class="nav-link rounded-5" href="{{url_for('estado.index')}}">Estado</a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link rounded-5 dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: white; font-weight: bold;">
+                {% if session.get('user_credentials') %}
+                  {{ session['user_credentials']['nombre'] }}
+                {% endif %}
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{url_for('auth.logout')}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-logout-2">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M10 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+                      <path d="M15 12h-12l3 -3" />
+                      <path d="M6 15l-3 -3" />
+                    </svg>
+                    Logout
+                  </a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>

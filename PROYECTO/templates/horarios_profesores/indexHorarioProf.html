@@ -1,0 +1,181 @@
+{% extends "layout/base.html" %}
+{% block titulo %}Horarios profesores{% endblock %}
+{% block contenido %}
+{%include "components/header.html"%}
+<h1 class="text-center my-4" style="font-style: italic; color: #029e55; transition: text-shadow 0.3s ease;" 
+    onmouseover="this.style.textShadow='0 0 10px rgba(2,158,85,0.5), 0 0 20px rgba(2,158,85,0.3)'" 
+    onmouseout="this.style.textShadow='none'">
+    Gestión de horarios de profesores
+</h1>
+<div class="mx-5">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+    <section id="register">
+        <!-- Button trigger modal -->
+        <div class="text-end mb-4">
+            <button type="button" class="btn btn-success fw-bold" data-bs-toggle="modal" data-bs-target="#nuevo"
+                style="font-family: 'Times New Roman', serif;">
+                Nuevo Horario
+            </button>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="nuevo" tabindex="-1" aria-labelledby="nuevoLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="nuevoLabel" style="color: #029e55; font-weight: bold;">Nuevo horario</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form action="{{url_for('horarios_profesores.guardar')}}" method="post">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="profesor" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Profesor:</label>
+                                <select id="profesor" name="profesor" class="form-select" required>
+                                    <option value="">Seleccione un profesor</option>
+                                    {% for item in profesores %}
+                                    <option value="{{item.id_profesor}}">
+                                        {{item.nombre + ' '+ item.apellido}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="curso" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Curso:</label>
+                                <select id="curso" name="curso" class="form-select" required>
+                                    <option value="">Seleccione un curso</option>
+                                    {% for item in cursos %}
+                                    <option value="{{item.id_curso}}">
+                                        {{item.nombre_curso}}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="periodo" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Período:</label>
+                                <select id="periodo" name="periodo" class="form-select" required>
+                                    <option value="2025-A">
+                                        2025-A
+                                    </option>
+                                    <option value="2025-B">
+                                        2025-B
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="horario" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Horario:</label>
+                                <select id="horario" name="horario" class="form-select" required>
+                                    <option value="">Seleccione un horario</option>
+                                    {# {% for item in horarios %}
+                                    <option value="{{item.id_horario}}">
+                                        {{item.dia_semana +' - '+ item.hora}}
+                                    </option>
+                                    {% endfor %} #}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="grupo" class="form-label fw-bold" style="font-family: 'Times New Roman', serif;">Grupo:</label>
+                                <input required id="grupo" name="grupo" type="text" class="form-control"
+                                    placeholder="Ingrese el grupo">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" class="btn btn-success fw-bold" style="font-family: 'Times New Roman', serif;">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="filter" class="mb-3">
+        <form action="{{url_for('horarios_profesores.buscar')}}" method="post">
+            <div class="mb-3 d-flex gap-3">
+                <select id="profesor_filtro" name="profesor_filtro" class="form-select">
+                    <option value="">Seleccione un profesor</option>
+                    {% for item in profesores %}
+                    <option value="{{item.id_profesor}}">
+                        {{item.nombre + ' '+ item.apellido}}
+                    </option>
+                    {% endfor %}
+                </select>
+                <select id="periodo_filtro" name="periodo_filtro" class="form-select">
+                    <option value="">Seleccione un período</option>
+                </select>
+                <button type="submit" class="btn btn-success fw-bold d-flex align-items-center" style="font-family: 'Times New Roman', serif;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-search me-2">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                        <path d="M21 21l-6 -6" />
+                    </svg>
+                    Buscar
+                </button>
+            </div>
+        </form>
+    </section>
+    {% if horario_profesores %}
+    <section id="horario" class="mb-3 p-3 border rounded" style="border-color: #029e55;">
+        <h3 class="mb-3" style="color: #029e55; font-weight: bold; font-family: 'Times New Roman', serif;">{{'Horario detallado ' + horario_profesores[0].periodo + ' - ' +
+            horario_profesores[0].profesor}}</h3>
+        <div class="table-responsive">
+
+            {% set dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] %}
+
+            <table class="table table-sm table-striped table-bordered align-middle table-hover">
+                <thead style="font-family: 'Times New Roman', serif; background-color: #029e55; color: white;">
+                    <tr>
+                        <th scope="col" class="text-center">Hora</th>
+                        {% for dia in dias %}
+                        <th scope="col" class="text-center">{{dia}}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for franja in franjas %}
+                    <tr>
+                        <td class="text-center fw-bold" style="background-color: #f8f9fa;">{{ franja.hora }}</td>
+                        {% for dia in dias %}
+                        {% set item_encontrado = horario_profesores | selectattr('franja', 'equalto', franja.hora) |
+                        selectattr('dia', 'equalto', dia) | first %}
+                        {% if item_encontrado %}
+                        <td class="text-center" style="background-color: rgba(2,158,85,0.1);">
+                            <a href="{{url_for('horarios_profesores.editar', id=item_encontrado.id)}}"
+                                class="d-block w-100 h-100 text-decoration-none p-2 fw-bold"
+                                style="color: #029e55; transition: all 0.3s ease;"
+                                onmouseover="this.style.backgroundColor='rgba(2,158,85,0.2)'; this.style.transform='scale(1.02)'"
+                                onmouseout="this.style.backgroundColor='transparent'; this.style.transform='scale(1)'">{{
+                                item_encontrado.grupo + ' - ' + item_encontrado.curso }}</a>
+                        </td>
+                        {% else %}
+                        <td></td>
+                        {% endif %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+<script id="data-json" type="application/json">
+    {
+        "horarios": {{ horarios | tojson }},
+        "restricciones": {{ restricciones | tojson }},
+        "horarios_profesores_completo": {{ horarios_profesores_completo | tojson }},
+        "horario_seleccionado": {{ horario_seleccionado | tojson }}
+    }
+</script>
+<script src="../../static/js/filter.js"></script>
+{% endblock %}
